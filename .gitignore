@@ -1,0 +1,17 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 模型与数据产物（可由脚本复现）
+backend/models/*.joblib
+backend/models/metadata.json
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# 杂项
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/api/client.ts","./src/components/riskbadge.tsx","./src/pages/batchevaluate.tsx","./src/pages/dashboard.tsx","./src/pages/obfuscationlab.tsx","./src/pages/singledetect.tsx"],"version":"5.9.3"}

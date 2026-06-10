@@ -1,0 +1,178 @@
+[
+  {
+    "id": "atk_000000",
+    "raw_request": "' OR '1'='1",
+    "input_type": "raw",
+    "payload": "' OR '1'='1",
+    "label": 1,
+    "attack_type": "sql_injection",
+    "obfuscation_type": "none",
+    "source": "synthetic",
+    "description": "sql_injection payload, mode=none"
+  },
+  {
+    "id": "atk_000001",
+    "raw_request": "%255Cu0027%255Cu0020%255Cu004f%255Cu0052%255Cu0020%255Cu0027%255Cu0031%255Cu0027%255Cu003d%255Cu00271",
+    "input_type": "raw",
+    "payload": "%255Cu0027%255Cu0020%255Cu004f%255Cu0052%255Cu0020%255Cu0027%255Cu0031%255Cu0027%255Cu003d%255Cu00271",
+    "label": 1,
+    "attack_type": "sql_injection",
+    "obfuscation_type": "mixed_obfuscation",
+    "source": "synthetic",
+    "description": "sql_injection payload, mode=heavy"
+  },
+  {
+    "id": "atk_000002",
+    "raw_request": "<script>alert(1)</script>",
+    "input_type": "raw",
+    "payload": "<script>alert(1)</script>",
+    "label": 1,
+    "attack_type": "xss",
+    "obfuscation_type": "none",
+    "source": "synthetic",
+    "description": "xss payload, mode=none"
+  },
+  {
+    "id": "atk_000003",
+    "raw_request": "&#60;s&#92;&#117;&#48;0&#54;&#51;&#92;&#117;&#48;0&#55;2i&#92;&#117;007&#48;&#116;&#92;&#117;&#48;0&#51;&#101;&#92;&#117;0&#48;&#54;1&#92;&#117;0&#48;&#54;&#99;&#92;&#117;00&#54;5r&#92;u00&#55;4&#92;u0&#48;28&#49;&#92;&#117;&#48;&#48;29&#92;u&#48;&#48;3c&#92;u00&#50;f&#92;u00&#55;&#51;&#92;&#117;&#48;&#48;&#54;3&#114;&#92;&#117;&#48;&#48;69&#92;u&#48;070&#92;u0074&#92;u00&#51;&#101;",
+    "input_type": "raw",
+    "payload": "&#60;s&#92;&#117;&#48;0&#54;&#51;&#92;&#117;&#48;0&#55;2i&#92;&#117;007&#48;&#116;&#92;&#117;&#48;0&#51;&#101;&#92;&#117;0&#48;&#54;1&#92;&#117;0&#48;&#54;&#99;&#92;&#117;00&#54;5r&#92;u00&#55;4&#92;u0&#48;28&#49;&#92;&#117;&#48;&#48;29&#92;u&#48;&#48;3c&#92;u00&#50;f&#92;u00&#55;&#51;&#92;&#117;&#48;&#48;&#54;3&#114;&#92;&#117;&#48;&#48;69&#92;u&#48;070&#92;u0074&#92;u00&#51;&#101;",
+    "label": 1,
+    "attack_type": "xss",
+    "obfuscation_type": "mixed_obfuscation",
+    "source": "synthetic",
+    "description": "xss payload, mode=heavy"
+  },
+  {
+    "id": "atk_000004",
+    "raw_request": "; cat /etc/passwd",
+    "input_type": "raw",
+    "payload": "; cat /etc/passwd",
+    "label": 1,
+    "attack_type": "command_injection",
+    "obfuscation_type": "none",
+    "source": "synthetic",
+    "description": "command_injection payload, mode=none"
+  },
+  {
+    "id": "atk_000005",
+    "raw_request": "&#59;&#32;&‌#99;&#97;t&#32;&#47;et&#99;&​#47;pas&#1‍1‌5;&#119;d",
+    "input_type": "raw",
+    "payload": "&#59;&#32;&‌#99;&#97;t&#32;&#47;et&#99;&​#47;pas&#1‍1‌5;&#119;d",
+    "label": 1,
+    "attack_type": "command_injection",
+    "obfuscation_type": "mixed_obfuscation",
+    "source": "synthetic",
+    "description": "command_injection payload, mode=heavy"
+  },
+  {
+    "id": "atk_000006",
+    "raw_request": "../../../../etc/passwd",
+    "input_type": "raw",
+    "payload": "../../../../etc/passwd",
+    "label": 1,
+    "attack_type": "path_traversal",
+    "obfuscation_type": "none",
+    "source": "synthetic",
+    "description": "path_traversal payload, mode=none"
+  },
+  {
+    "id": "atk_000007",
+    "raw_request": "\\u0025\\u0032\\u0035\\u00326%\\u00325\\u003234\\u0036\\u0025\\u0032\\u0035\\u0033\\u0042\\u0025\\u00325\\u0032\\u0036\\u00252\\u00352\\u0033\\u0034\\u0036\\u0025\\u0032\\u0035\\u0033B\\u0025\\u00325\\u0032\\u0036\\u0025\\u00325\\u0032\\u0033\\u0034\\u0037%\\u0032\\u00353B\\u00252\\u0035\\u00326\\u0025\\u0032\\u00352346\\u0025\\u003253\\u0042\\u0025\\u0032\\u0035\\u0032\\u0036%25\\u003234\\u0036%2\\u00353\\u0042\\u002525\\u0032\\u0036\\u0025\\u0032\\u0035\\u00323\\u0034\\u0037\\u0025\\u0032\\u00353\\u0042\\u0025252\\u0036\\u0025\\u00325\\u0032\\u0033\\u00346%\\u0032\\u00353\\u0042%\\u0032\\u00352\\u0036\\u0025252\\u00334\\u0036%\\u0032\\u0035\\u0033B\\u0025\\u0032\\u0035\\u0032\\u0036\\u0025\\u0032\\u0035\\u0032\\u00334\\u0037\\u0025\\u0032\\u0035\\u0033\\u0042\\u00252\\u0035\\u0032\\u0036%\\u00325\\u0032\\u00334\\u0036\\u002525\\u0033B%2\\u0035\\u0032\\u0036\\u0025\\u00325\\u0032\\u0033\\u00346%2\\u0035\\u0033\\u0042\\u0025\\u0032\\u0035\\u00326%\\u0032\\u00352\\u0033\\u0034\\u0037\\u0025\\u0032\\u0035\\u0033\\u0042\\u0065\\u0074\\u0063\\u0025\\u0032\\u0035\\u0032\\u0036\\u0025\\u00325234\\u0037\\u00252\\u00353B\\u00252526%\\u0032\\u0035\\u0032311\\u0032%25\\u0033\\u0042\\u0025\\u0032\\u00352\\u0036%25\\u0032\\u003397\\u0025\\u00325\\u0033B\\u0073\\u0025\\u00325\\u00326%\\u0032\\u0035\\u00323115\\u0025\\u0032\\u00353\\u0042\\u0025\\u0032\\u0035\\u00326%2\\u0035\\u0032\\u0033\\u0031\\u00319\\u002525\\u0033\\u0042%2\\u0035\\u0032\\u0036%\\u0032\\u0035\\u0032\\u00331\\u00300\\u002525\\u0033B",
+    "input_type": "raw",
+    "payload": "\\u0025\\u0032\\u0035\\u00326%\\u00325\\u003234\\u0036\\u0025\\u0032\\u0035\\u0033\\u0042\\u0025\\u00325\\u0032\\u0036\\u00252\\u00352\\u0033\\u0034\\u0036\\u0025\\u0032\\u0035\\u0033B\\u0025\\u00325\\u0032\\u0036\\u0025\\u00325\\u0032\\u0033\\u0034\\u0037%\\u0032\\u00353B\\u00252\\u0035\\u00326\\u0025\\u0032\\u00352346\\u0025\\u003253\\u0042\\u0025\\u0032\\u0035\\u0032\\u0036%25\\u003234\\u0036%2\\u00353\\u0042\\u002525\\u0032\\u0036\\u0025\\u0032\\u0035\\u00323\\u0034\\u0037\\u0025\\u0032\\u00353\\u0042\\u0025252\\u0036\\u0025\\u00325\\u0032\\u0033\\u00346%\\u0032\\u00353\\u0042%\\u0032\\u00352\\u0036\\u0025252\\u00334\\u0036%\\u0032\\u0035\\u0033B\\u0025\\u0032\\u0035\\u0032\\u0036\\u0025\\u0032\\u0035\\u0032\\u00334\\u0037\\u0025\\u0032\\u0035\\u0033\\u0042\\u00252\\u0035\\u0032\\u0036%\\u00325\\u0032\\u00334\\u0036\\u002525\\u0033B%2\\u0035\\u0032\\u0036\\u0025\\u00325\\u0032\\u0033\\u00346%2\\u0035\\u0033\\u0042\\u0025\\u0032\\u0035\\u00326%\\u0032\\u00352\\u0033\\u0034\\u0037\\u0025\\u0032\\u0035\\u0033\\u0042\\u0065\\u0074\\u0063\\u0025\\u0032\\u0035\\u0032\\u0036\\u0025\\u00325234\\u0037\\u00252\\u00353B\\u00252526%\\u0032\\u0035\\u0032311\\u0032%25\\u0033\\u0042\\u0025\\u0032\\u00352\\u0036%25\\u0032\\u003397\\u0025\\u00325\\u0033B\\u0073\\u0025\\u00325\\u00326%\\u0032\\u0035\\u00323115\\u0025\\u0032\\u00353\\u0042\\u0025\\u0032\\u0035\\u00326%2\\u0035\\u0032\\u0033\\u0031\\u00319\\u002525\\u0033\\u0042%2\\u0035\\u0032\\u0036%\\u0032\\u0035\\u0032\\u00331\\u00300\\u002525\\u0033B",
+    "label": 1,
+    "attack_type": "path_traversal",
+    "obfuscation_type": "mixed_obfuscation",
+    "source": "synthetic",
+    "description": "path_traversal payload, mode=heavy"
+  },
+  {
+    "id": "atk_000008",
+    "raw_request": "{{7*7}}",
+    "input_type": "raw",
+    "payload": "{{7*7}}",
+    "label": 1,
+    "attack_type": "template_injection",
+    "obfuscation_type": "none",
+    "source": "synthetic",
+    "description": "template_injection payload, mode=none"
+  },
+  {
+    "id": "atk_000009",
+    "raw_request": "\\u0025\\u0032\\u0035\\u0037\\u0042\\u0025\\u00325\\u0037B7\\u0025252\\u0041\\u0037\\u00252\\u0035\\u0037\\u0044\\u0025\\u0032\\u00357\\u0044",
+    "input_type": "raw",
+    "payload": "\\u0025\\u0032\\u0035\\u0037\\u0042\\u0025\\u00325\\u0037B7\\u0025252\\u0041\\u0037\\u00252\\u0035\\u0037\\u0044\\u0025\\u0032\\u00357\\u0044",
+    "label": 1,
+    "attack_type": "template_injection",
+    "obfuscation_type": "mixed_obfuscation",
+    "source": "synthetic",
+    "description": "template_injection payload, mode=heavy"
+  },
+  {
+    "id": "nor_700000",
+    "raw_request": "diana35@example.com",
+    "input_type": "raw",
+    "payload": "diana35@example.com",
+    "label": 0,
+    "attack_type": "normal",
+    "obfuscation_type": "none",
+    "source": "synthetic",
+    "description": "normal request"
+  },
+  {
+    "id": "nor_700001",
+    "raw_request": "2024-04-25",
+    "input_type": "raw",
+    "payload": "2024-04-25",
+    "label": 0,
+    "attack_type": "normal",
+    "obfuscation_type": "none",
+    "source": "synthetic",
+    "description": "normal request"
+  },
+  {
+    "id": "nor_700002",
+    "raw_request": "{\"keyword\": \"Great product, works well! Rating: 5/5 - highly recommended.\", \"limit\": 49}",
+    "input_type": "body",
+    "payload": "{\"keyword\": \"Great product, works well! Rating: 5/5 - highly recommended.\", \"limit\": 49}",
+    "label": 0,
+    "attack_type": "normal",
+    "obfuscation_type": "none",
+    "source": "synthetic",
+    "description": "normal request"
+  },
+  {
+    "id": "nor_700003",
+    "raw_request": "User-Agent: PostmanRuntime/7.36.0\nAccept: text/html\nReferer: https://example.com",
+    "input_type": "headers",
+    "payload": "User-Agent: PostmanRuntime/7.36.0\nAccept: text/html\nReferer: https://example.com",
+    "label": 0,
+    "attack_type": "normal",
+    "obfuscation_type": "none",
+    "source": "synthetic",
+    "description": "normal request"
+  },
+  {
+    "id": "nor_700004",
+    "raw_request": "/search?q=https://shop.example.com/item?ref=home&id=3334&page=14",
+    "input_type": "url",
+    "payload": "/search?q=https://shop.example.com/item?ref=home&id=3334&page=14",
+    "label": 0,
+    "attack_type": "normal",
+    "obfuscation_type": "none",
+    "source": "synthetic",
+    "description": "normal request"
+  },
+  {
+    "id": "nor_700005",
+    "raw_request": "{\"name\": \"charlie\", \"qty\": 3}",
+    "input_type": "raw",
+    "payload": "{\"name\": \"charlie\", \"qty\": 3}",
+    "label": 0,
+    "attack_type": "normal",
+    "obfuscation_type": "none",
+    "source": "synthetic",
+    "description": "normal request"
+  }
+]

@@ -1,0 +1,260 @@
+{
+  "test_basic_attack": {
+    "total": 134,
+    "accuracy": 0.9925,
+    "precision": 0.9841,
+    "recall": 1.0,
+    "f1": 0.992,
+    "false_positive_rate": 0.0139,
+    "false_negative_rate": 0.0,
+    "confusion": {
+      "tp": 62,
+      "fp": 1,
+      "tn": 71,
+      "fn": 0
+    },
+    "avg_latency_ms": 1.0978,
+    "p50_latency_ms": 0.8333,
+    "p95_latency_ms": 1.6402,
+    "max_latency_ms": 20.21,
+    "by_attack_type": [
+      {
+        "attack_type": "command_injection",
+        "recall": 1.0,
+        "count": 14
+      },
+      {
+        "attack_type": "path_traversal",
+        "recall": 1.0,
+        "count": 9
+      },
+      {
+        "attack_type": "sql_injection",
+        "recall": 1.0,
+        "count": 16
+      },
+      {
+        "attack_type": "template_injection",
+        "recall": 1.0,
+        "count": 9
+      },
+      {
+        "attack_type": "xss",
+        "recall": 1.0,
+        "count": 14
+      }
+    ],
+    "by_obfuscation_type": [
+      {
+        "obfuscation_type": "none",
+        "recall": 1.0,
+        "count": 62
+      }
+    ]
+  },
+  "test_basic_obf": {
+    "total": 427,
+    "accuracy": 0.9977,
+    "precision": 0.9965,
+    "recall": 1.0,
+    "f1": 0.9983,
+    "false_positive_rate": 0.0071,
+    "false_negative_rate": 0.0,
+    "confusion": {
+      "tp": 286,
+      "fp": 1,
+      "tn": 140,
+      "fn": 0
+    },
+    "avg_latency_ms": 0.9089,
+    "p50_latency_ms": 0.8174,
+    "p95_latency_ms": 1.4722,
+    "max_latency_ms": 2.7655,
+    "by_attack_type": [
+      {
+        "attack_type": "command_injection",
+        "recall": 1.0,
+        "count": 63
+      },
+      {
+        "attack_type": "path_traversal",
+        "recall": 1.0,
+        "count": 33
+      },
+      {
+        "attack_type": "sql_injection",
+        "recall": 1.0,
+        "count": 85
+      },
+      {
+        "attack_type": "template_injection",
+        "recall": 1.0,
+        "count": 41
+      },
+      {
+        "attack_type": "xss",
+        "recall": 1.0,
+        "count": 64
+      }
+    ],
+    "by_obfuscation_type": [
+      {
+        "obfuscation_type": "case_randomize",
+        "recall": 1.0,
+        "count": 65
+      },
+      {
+        "obfuscation_type": "comment_insert",
+        "recall": 1.0,
+        "count": 57
+      },
+      {
+        "obfuscation_type": "html_entity",
+        "recall": 1.0,
+        "count": 72
+      },
+      {
+        "obfuscation_type": "space_insert",
+        "recall": 1.0,
+        "count": 46
+      },
+      {
+        "obfuscation_type": "url_encode",
+        "recall": 1.0,
+        "count": 46
+      }
+    ]
+  },
+  "test_heavy_obf": {
+    "total": 512,
+    "accuracy": 0.998,
+    "precision": 0.9973,
+    "recall": 1.0,
+    "f1": 0.9986,
+    "false_positive_rate": 0.007,
+    "false_negative_rate": 0.0,
+    "confusion": {
+      "tp": 369,
+      "fp": 1,
+      "tn": 142,
+      "fn": 0
+    },
+    "avg_latency_ms": 0.9696,
+    "p50_latency_ms": 0.8808,
+    "p95_latency_ms": 1.5386,
+    "max_latency_ms": 2.7942,
+    "by_attack_type": [
+      {
+        "attack_type": "command_injection",
+        "recall": 1.0,
+        "count": 83
+      },
+      {
+        "attack_type": "path_traversal",
+        "recall": 1.0,
+        "count": 54
+      },
+      {
+        "attack_type": "sql_injection",
+        "recall": 1.0,
+        "count": 94
+      },
+      {
+        "attack_type": "template_injection",
+        "recall": 1.0,
+        "count": 54
+      },
+      {
+        "attack_type": "xss",
+        "recall": 1.0,
+        "count": 84
+      }
+    ],
+    "by_obfuscation_type": [
+      {
+        "obfuscation_type": "mixed_obfuscation",
+        "recall": 1.0,
+        "count": 369
+      }
+    ]
+  },
+  "test_unknown_obf": {
+    "total": 729,
+    "accuracy": 0.9931,
+    "precision": 0.9981,
+    "recall": 0.9926,
+    "f1": 0.9953,
+    "false_positive_rate": 0.0053,
+    "false_negative_rate": 0.0074,
+    "confusion": {
+      "tp": 535,
+      "fp": 1,
+      "tn": 189,
+      "fn": 4
+    },
+    "avg_latency_ms": 1.0931,
+    "p50_latency_ms": 0.9675,
+    "p95_latency_ms": 1.8844,
+    "max_latency_ms": 3.7616,
+    "by_attack_type": [
+      {
+        "attack_type": "command_injection",
+        "recall": 1.0,
+        "count": 110
+      },
+      {
+        "attack_type": "path_traversal",
+        "recall": 1.0,
+        "count": 100
+      },
+      {
+        "attack_type": "sql_injection",
+        "recall": 0.9833,
+        "count": 120
+      },
+      {
+        "attack_type": "template_injection",
+        "recall": 0.9899,
+        "count": 99
+      },
+      {
+        "attack_type": "xss",
+        "recall": 0.9909,
+        "count": 110
+      }
+    ],
+    "by_obfuscation_type": [
+      {
+        "obfuscation_type": "mixed_obfuscation",
+        "recall": 0.9979,
+        "count": 485
+      },
+      {
+        "obfuscation_type": "none",
+        "recall": 0.9444,
+        "count": 54
+      }
+    ]
+  },
+  "test_normal_noisy": {
+    "total": 500,
+    "accuracy": 0.978,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "false_positive_rate": 0.022,
+    "false_negative_rate": 0.0,
+    "confusion": {
+      "tp": 0,
+      "fp": 11,
+      "tn": 489,
+      "fn": 0
+    },
+    "avg_latency_ms": 0.9855,
+    "p50_latency_ms": 0.8135,
+    "p95_latency_ms": 2.1272,
+    "max_latency_ms": 2.9468,
+    "by_attack_type": [],
+    "by_obfuscation_type": []
+  }
+}
