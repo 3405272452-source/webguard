@@ -49,7 +49,7 @@ def main():
     print(json.dumps(stats, ensure_ascii=False, indent=2))
     print(f"总样本: {len(lat)}，总耗时: {total:.1f} ms")
 
-    lines = ["# WebGuard 性能基准报告", "",
+    lines = ["# 御逸盾 性能基准报告", "",
              f"- 样本数: **{len(lat)}**",
              f"- 平均耗时: **{stats['avg_latency_ms']:.3f} ms**",
              f"- P50: **{stats['p50_latency_ms']:.3f} ms**",

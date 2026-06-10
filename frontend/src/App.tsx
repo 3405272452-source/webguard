@@ -40,7 +40,7 @@ export default function App() {
       <Sider breakpoint="lg" collapsedWidth="0" theme="dark">
         <div style={{ height: 56, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", gap: 8 }}>
           <SecurityScanOutlined style={{ fontSize: 22, color: "#1677ff" }} />
-          <span style={{ fontSize: 18, fontWeight: 700 }}>WebGuard</span>
+          <span style={{ fontSize: 18, fontWeight: 700 }}>御逸盾</span>
         </div>
         <Menu
           theme="dark"

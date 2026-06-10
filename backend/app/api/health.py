@@ -13,7 +13,7 @@ router = APIRouter()
 def health():
     return {
         "status": "ok",
-        "service": "webguard",
+        "service": "yuyi",
         "model_loaded": detector.loaded,
         "version": "1.0.0",
         "model_meta": detector.metadata if detector.loaded else {},

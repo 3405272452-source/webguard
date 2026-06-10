@@ -55,7 +55,7 @@ export default function ObfuscationLab() {
         type="info"
         showIcon
         message="混淆实验室"
-        description="对本地攻击样本自动生成混淆变种，并实时检测，验证 WebGuard 对各类混淆逃逸的鲁棒性。仅在本地授权环境中运行，不向任何外部系统发送请求。"
+        description="对本地攻击样本自动生成混淆变种，并实时检测，验证 御逸盾 对各类混淆逃逸的鲁棒性。仅在本地授权环境中运行，不向任何外部系统发送请求。"
       />
 
       <Card title="混淆配置">
@@ -92,7 +92,7 @@ export default function ObfuscationLab() {
             </Col>
             <Col xs={12} md={6}>
               <Card>
-                <Statistic title="WebGuard 检出" value={detectedCount} suffix={`/ ${result.generated_count}`}
+                <Statistic title="御逸盾 检出" value={detectedCount} suffix={`/ ${result.generated_count}`}
                   valueStyle={{ color: "#52c41a" }} />
               </Card>
             </Col>
@@ -139,7 +139,7 @@ export default function ObfuscationLab() {
                   ),
                 },
                 {
-                  title: "WebGuard",
+                  title: "御逸盾",
                   dataIndex: "detection",
                   width: 130,
                   render: (d) =>
@@ -159,7 +159,7 @@ export default function ObfuscationLab() {
             />
             <Typography.Paragraph type="secondary" style={{ marginTop: 12, marginBottom: 0 }}>
               说明：传统静态规则检测面对编码、实体化、注释分割、大小写扰动等混淆通常会大量漏报；
-              WebGuard 通过多阶段归一化 + 双视图特征 + 字符级 n-gram，能够在还原后稳定识别。
+              御逸盾 通过多阶段归一化 + 双视图特征 + 字符级 n-gram，能够在还原后稳定识别。
             </Typography.Paragraph>
           </Card>
         </>

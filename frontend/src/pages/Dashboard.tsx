@@ -25,11 +25,11 @@ export default function Dashboard() {
     <Space direction="vertical" size="large" style={{ width: "100%" }}>
       <Card>
         <Typography.Title level={3} style={{ marginTop: 0 }}>
-          WebGuard 检测与对抗评估平台
+          御逸盾 检测与对抗评估平台
         </Typography.Title>
         <Typography.Paragraph type="secondary">
           针对传统 WAF 易被编码、HTML 实体化、字符串拆分、大小写扰动、无效字符插入等混淆方式绕过的问题，
-          WebGuard 构建了「载荷解析 → 多阶段归一化 → 双视图特征 → 规则与模型融合 → 可解释输出 → 对抗生成 → 指标评估」的完整防御闭环。
+          御逸盾 构建了「载荷解析 → 多阶段归一化 → 双视图特征 → 规则与模型融合 → 可解释输出 → 对抗生成 → 指标评估」的完整防御闭环。
           本平台仅用于本地、授权环境下的安全检测、防御研究与鲁棒性评估。
         </Typography.Paragraph>
         <Space wrap>

@@ -58,7 +58,7 @@ def main():
         evaluate_path(str(eval_path), save_report=True, det=det)
 
     # 3. 汇总报告
-    lines = ["# WebGuard 多测试集评估汇总", "", "| 测试集 | 召回率 | 误报率 | F1 | 平均耗时(ms) | P95(ms) |",
+    lines = ["# 御逸盾 多测试集评估汇总", "", "| 测试集 | 召回率 | 误报率 | F1 | 平均耗时(ms) | P95(ms) |",
              "|---|---|---|---|---|---|"]
     for label, rep in summary_rows:
         lines.append(f"| {label} | {rep['recall']:.4f} | {rep['false_positive_rate']:.4f} | "

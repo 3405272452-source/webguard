@@ -73,7 +73,7 @@ def evaluate_samples(samples: List[Dict], det=None) -> Dict:
     }
 
 
-def render_markdown(report: Dict, title: str = "WebGuard 评估报告") -> str:
+def render_markdown(report: Dict, title: str = "御逸盾 评估报告") -> str:
     lines = [f"# {title}", ""]
     lines.append(f"- 样本总数: **{report['total']}**")
     lines.append(f"- 准确率 Accuracy: **{report['accuracy']:.4f}**")

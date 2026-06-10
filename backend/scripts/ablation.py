@@ -4,7 +4,7 @@
 1. 静态正则基线（仅关键字匹配，不做归一化）
 2. 仅规则评分（无 ML 模型）
 3. ML 模型但关闭归一化
-4. 完整 WebGuard（归一化 + 规则 + 模型）
+4. 完整 御逸盾（归一化 + 规则 + 模型）
 
 证明归一化与模型融合对鲁棒性的贡献。
 
@@ -73,11 +73,11 @@ def main():
         ("静态正则基线", "regex_baseline"),
         ("仅规则评分", "rule_only"),
         ("模型(无归一化)", "no_norm"),
-        ("完整 WebGuard", "full"),
+        ("完整 御逸盾", "full"),
     ]
     datasets = [("高强度混淆", "test_heavy_obf"), ("未知载荷泛化", "test_unknown_obf")]
 
-    lines = ["# WebGuard 消融与基线对比报告", ""]
+    lines = ["# 御逸盾 消融与基线对比报告", ""]
     for dlabel, dname in datasets:
         path = PROCESSED_DIR / f"{dname}.json"
         if not path.exists():

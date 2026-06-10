@@ -1,10 +1,10 @@
-# WebGuard 一键启动脚本 (Windows PowerShell)
+# 御逸盾 一键启动脚本 (Windows PowerShell)
 # 分别在两个新窗口启动后端 (FastAPI) 与前端 (Vite)。
 
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 
-Write-Host "正在启动 WebGuard ..." -ForegroundColor Cyan
+Write-Host "正在启动 御逸盾 ..." -ForegroundColor Cyan
 
 # 后端：若无虚拟环境则创建并安装依赖
 $backend = Join-Path $root "backend"
