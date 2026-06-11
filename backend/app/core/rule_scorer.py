@@ -42,6 +42,72 @@ def score_rules(bundle: FeatureBundle) -> RuleResult:
         risk_token_score = _clamp(risk_token_score + 0.3)
         matched.append({"name": "dangerous_function", "field": "normalized", "severity": "high"})
 
+    # 1b. 命令注入专项规则（针对反弹shell、编码命令等复杂模式）
+    cmd_score = 0.0
+    if f["command_token_hits"] > 0:
+        cmd_score = _clamp(f["command_token_hits"] / 2.0)
+        if f["command_token_hits"] >= 2:
+            matched.append({"name": "command_injection_pattern", "field": "normalized", "severity": "high"})
+        # 检测反弹shell特征
+        if f["raw_special_ratio"] > 0.3 and f["entropy"] > 4.0:
+            cmd_score = _clamp(cmd_score + 0.3)
+            matched.append({"name": "reverse_shell_heuristic", "field": "raw", "severity": "high"})
+        # 检测编码/混淆命令
+        if f["decode_rounds"] > 0 and f["command_token_hits"] > 0:
+            cmd_score = _clamp(cmd_score + 0.2)
+            matched.append({"name": "obfuscated_command", "field": "raw", "severity": "medium"})
+
+    # 1c. SQL注入专项规则
+    sql_score = 0.0
+    if f["sql_token_hits"] > 0:
+        sql_score = _clamp(f["sql_token_hits"] / 2.5)
+        if f["sql_token_hits"] >= 3:
+            matched.append({"name": "sql_injection_pattern", "field": "normalized", "severity": "high"})
+        # 检测时间盲注
+        if "sleep(" in str(bundle.tfidf_text) or "benchmark(" in str(bundle.tfidf_text):
+            sql_score = _clamp(sql_score + 0.3)
+            matched.append({"name": "time_based_sql_injection", "field": "normalized", "severity": "high"})
+        # 检测联合查询
+        if "union" in str(bundle.tfidf_text) and "select" in str(bundle.tfidf_text):
+            sql_score = _clamp(sql_score + 0.3)
+            matched.append({"name": "union_select_sql_injection", "field": "normalized", "severity": "high"})
+
+    # 1d. XSS专项规则
+    xss_score = 0.0
+    if f["xss_token_hits"] > 0:
+        xss_score = _clamp(f["xss_token_hits"] / 2.5)
+        if f["xss_token_hits"] >= 3:
+            matched.append({"name": "xss_pattern", "field": "normalized", "severity": "high"})
+        # 检测DOM型XSS
+        if "document." in str(bundle.tfidf_text) or "window." in str(bundle.tfidf_text):
+            xss_score = _clamp(xss_score + 0.2)
+            matched.append({"name": "dom_xss_heuristic", "field": "normalized", "severity": "medium"})
+
+    # 1e. 路径遍历专项规则
+    path_score = 0.0
+    if f["path_traversal_hits"] > 0:
+        path_score = _clamp(f["path_traversal_hits"] / 2.0)
+        if f["path_traversal_hits"] >= 2:
+            matched.append({"name": "path_traversal_pattern", "field": "normalized", "severity": "high"})
+        # 检测PHP封装器
+        if "php://" in str(bundle.tfidf_text) or "expect://" in str(bundle.tfidf_text):
+            path_score = _clamp(path_score + 0.3)
+            matched.append({"name": "php_wrapper_traversal", "field": "normalized", "severity": "high"})
+
+    # 1f. 模板注入专项规则
+    tpl_score = 0.0
+    if f["template_token_hits"] > 0:
+        tpl_score = _clamp(f["template_token_hits"] / 2.0)
+        if f["template_token_hits"] >= 2:
+            matched.append({"name": "template_injection_pattern", "field": "normalized", "severity": "high"})
+        # 检测SSTI利用链
+        if "__subclasses__" in str(bundle.tfidf_text) or "__globals__" in str(bundle.tfidf_text):
+            tpl_score = _clamp(tpl_score + 0.3)
+            matched.append({"name": "ssti_exploit_chain", "field": "normalized", "severity": "high"})
+
+    # 综合风险token评分（取各类型的最大值）
+    risk_token_score = max(risk_token_score, cmd_score, sql_score, xss_score, path_score, tpl_score)
+
     # 2. 编码混淆程度
     obf = (f["url_encoded_count"] + f["html_entity_count"] * 1.5
            + f["unicode_escape_count"] * 1.5 + f["double_url_encoded_count"] * 2
@@ -71,12 +137,26 @@ def score_rules(bundle: FeatureBundle) -> RuleResult:
     if f["len_delta_ratio"] > 0.2:
         matched.append({"name": "normalization_changed_payload", "field": "raw", "severity": "low"})
 
+    # 6. 高熵检测（随机化/编码载荷）
+    entropy_score = 0.0
+    if f["entropy"] > 5.0:
+        entropy_score = _clamp((f["entropy"] - 5.0) / 3.0)
+        matched.append({"name": "high_entropy_payload", "field": "raw", "severity": "low"})
+
+    # 7. 长度异常检测
+    length_score = 0.0
+    if f["length"] > 500 and f["special_char_ratio"] > 0.2:
+        length_score = 0.3
+        matched.append({"name": "long_complex_payload", "field": "raw", "severity": "low"})
+
     rule_score = _clamp(
-        0.30 * risk_token_score
-        + 0.20 * obfuscation_score
-        + 0.18 * structure_score
-        + 0.17 * special_char_score
-        + 0.15 * normalization_delta_score
+        0.25 * risk_token_score
+        + 0.18 * obfuscation_score
+        + 0.15 * structure_score
+        + 0.14 * special_char_score
+        + 0.13 * normalization_delta_score
+        + 0.08 * entropy_score
+        + 0.07 * length_score
     )
 
     return RuleResult(rule_score=round(rule_score, 4), matched_rules=matched)

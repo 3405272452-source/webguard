@@ -75,12 +75,22 @@ def train(train_path, val_path=None) -> Dict:
     X = hstack([csr_matrix(numeric_scaled), tfidf]).tocsr()
     y = np.asarray(labels)
 
+    # 计算类别权重（手动设置，确保normal类权重适当降低，攻击类权重提升）
+    from collections import Counter
+    class_counts = Counter(labels)
+    total = len(labels)
+    # 使用平方根平滑的逆频率权重
+    custom_weights = {cls: (total / (len(class_counts) * count)) ** 0.5 
+                       for cls, count in class_counts.items()}
+    
     classifier = LogisticRegression(
-        C=4.0,
-        max_iter=2000,
-        class_weight="balanced",
+        C=2.0,  # 降低正则化强度，允许更复杂的决策边界
+        max_iter=3000,
+        class_weight=custom_weights,
         n_jobs=-1,
         solver="lbfgs",
+        multi_class="multinomial",
+        tol=1e-4,
     )
     classifier.fit(X, y)
     train_seconds = round(time.perf_counter() - t0, 2)

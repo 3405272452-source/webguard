@@ -8,6 +8,10 @@ __pycache__/
 backend/models/*.joblib
 backend/models/metadata.json
 
+# 外部数据集与参考项目（体积大或第三方来源）
+backend/csic2010.zip
+backend/web-attack-detection-ml-main/
+
 # Node
 frontend/node_modules/
 frontend/dist/

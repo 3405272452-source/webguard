@@ -204,30 +204,30 @@ def main():
     rng = random.Random(20260610)
     train_map, test_map = split_payloads(rng)
 
-    print("[1/6] 训练集（含难负样本，模型需学会区分合法的攻击样语义）")
+    print("[1/6] 训练集（增加无混淆攻击样本比例，含难负样本）")
     train_attacks, idx = build_attacks(
-        train_map, [("none", 4), ("basic", 10), ("heavy", 12)], rng
+        train_map, [("none", 16), ("basic", 8), ("heavy", 6)], rng
     )
     train_normal = make_normals(0, 2600, rng, hard_ratio=0.3, noisy_ratio=0.2)
     train = dedup(train_attacks + train_normal)
     rng.shuffle(train)
     write_json(PROCESSED_DIR / "train.json", train)
 
-    print("[2/6] 验证集")
-    val_attacks, idx = build_attacks(train_map, [("basic", 2), ("heavy", 2)], rng, idx)
+    print("[2/6] 验证集（使用 test_map 确保与训练集隔离）")
+    val_attacks, idx = build_attacks(test_map, [("basic", 2), ("heavy", 2)], rng, idx)
     val_normal = make_normals(100000, 600, rng)
     val = dedup(val_attacks + val_normal)
     rng.shuffle(val)
     write_json(PROCESSED_DIR / "val.json", val)
 
     rng_t = random.Random(99)
-    print("[3/6] 测试集: 基础攻击 / 基础混淆 / 高强度混淆（正常侧含难负样本）")
+    print("[3/6] 测试集: 基础攻击 / 基础混淆 / 高强度混淆（使用 test_map 确保隔离）")
     for name, modes in [
         ("test_basic_attack", [("none", 3)]),
         ("test_basic_obf", [("basic", 6)]),
         ("test_heavy_obf", [("heavy", 6)]),
     ]:
-        atk, _ = build_attacks(train_map, modes, rng_t, 200000)
+        atk, _ = build_attacks(test_map, modes, rng_t, 200000)
         nor = make_normals(300000, len(atk) // 2, rng_t)
         ds = dedup(atk + nor)
         rng_t.shuffle(ds)

@@ -1,83 +1,83 @@
 {
   "total": 1000,
-  "accuracy": 0.996,
-  "precision": 0.9971,
-  "recall": 0.9971,
-  "f1": 0.9971,
-  "false_positive_rate": 0.0065,
-  "false_negative_rate": 0.0029,
+  "accuracy": 0.995,
+  "precision": 1.0,
+  "recall": 0.9931,
+  "f1": 0.9965,
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 0.0069,
   "confusion": {
-    "tp": 690,
-    "fp": 2,
-    "tn": 306,
-    "fn": 2
+    "tp": 720,
+    "fp": 0,
+    "tn": 275,
+    "fn": 5
   },
-  "avg_latency_ms": 1.0273,
-  "p50_latency_ms": 0.9026,
-  "p95_latency_ms": 1.7374,
-  "max_latency_ms": 3.9121,
+  "avg_latency_ms": 1.2325,
+  "p50_latency_ms": 1.1115,
+  "p95_latency_ms": 2.0154,
+  "max_latency_ms": 5.2705,
   "by_attack_type": [
     {
       "attack_type": "command_injection",
-      "recall": 1.0,
-      "count": 161
+      "recall": 0.9739,
+      "count": 153
     },
     {
       "attack_type": "path_traversal",
-      "recall": 1.0,
-      "count": 109
+      "recall": 0.9928,
+      "count": 138
     },
     {
       "attack_type": "sql_injection",
-      "recall": 0.9885,
-      "count": 174
+      "recall": 1.0,
+      "count": 159
     },
     {
       "attack_type": "template_injection",
       "recall": 1.0,
-      "count": 109
+      "count": 126
     },
     {
       "attack_type": "xss",
       "recall": 1.0,
-      "count": 139
+      "count": 149
     }
   ],
   "by_obfuscation_type": [
     {
       "obfuscation_type": "case_randomize",
       "recall": 1.0,
-      "count": 41
+      "count": 46
     },
     {
       "obfuscation_type": "comment_insert",
-      "recall": 1.0,
-      "count": 29
+      "recall": 0.9722,
+      "count": 36
     },
     {
       "obfuscation_type": "html_entity",
       "recall": 1.0,
-      "count": 40
+      "count": 30
     },
     {
       "obfuscation_type": "mixed_obfuscation",
-      "recall": 0.9978,
-      "count": 464
+      "recall": 0.998,
+      "count": 496
     },
     {
       "obfuscation_type": "none",
-      "recall": 0.9861,
+      "recall": 0.9722,
       "count": 72
     },
     {
       "obfuscation_type": "space_insert",
-      "recall": 1.0,
-      "count": 24
+      "recall": 0.9655,
+      "count": 29
     },
     {
       "obfuscation_type": "url_encode",
       "recall": 1.0,
-      "count": 22
+      "count": 16
     }
   ]
 }
